@@ -128,7 +128,7 @@ See `docs/task5_design.md`.
 
 - One annotator and 150 test records. Confidence intervals are about 7 points wide.
 - The prompt was frozen after one run. Changing it after seeing test errors would be tuning on the test set.
-- Controls shown as missing are inferred by a language model from short narratives, and some are wrong or missing.
+- Controls shown as missing are inferred by a language model from short narratives, and some are wrong or missing. The short description under each control is general guidance from my glossary, not text from the reports, and the tool labels it that way.
 - The refusal threshold was set on a small number of queries.
 - Records are US construction accidents from 2015 to 2017 and mostly severe cases.
 
@@ -147,6 +147,8 @@ src/03_baseline.py            keyword and TF-IDF baselines
 src/04_evaluate.py            LLM vs baselines, errors, consistency with coded fields
 src/05_task3_analysis.py      activity-cause pairs by severity
 src/06_make_judging_sheet.py  src/07_score_retrieval.py   src/08_gate_check.py   retrieval evaluation
+src/09_agreement.py           agreement between first pass, second pass and AI annotator
+src/10_corpus_consistency.py  LLM cause vs the dataset's coded fields on all construction records
 src/warning_tool.py           retrieval, grounded warning, refusal
 src/demo_server.py            local demo (page in src/demo_page.html)
 notebooks/llm_extraction_colab.ipynb   LLM extraction on Colab

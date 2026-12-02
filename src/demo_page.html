@@ -101,9 +101,10 @@ function render(w) {
     item.quote.forEach(q => card.appendChild(el("blockquote", "", q)));
     if (item.missing_control) {
       const p = el("p", "");
-      p.appendChild(el("strong", "", "Control that was missing (inferred): "));
-      p.appendChild(document.createTextNode(`${item.missing_control} - ${item.missing_control_meaning}`));
+      p.appendChild(el("strong", "", "Control that was missing (inferred from the report): "));
+      p.appendChild(document.createTextNode(item.missing_control));
       card.appendChild(p);
+      card.appendChild(el("div", "small", "General guidance for this control (not from the report): " + item.missing_control_meaning));
       if (item.control_evidence && !item.quote.includes(item.control_evidence)) {
         card.appendChild(el("blockquote", "", item.control_evidence));
       } else if (!item.control_evidence) {
@@ -121,7 +122,7 @@ function render(w) {
   if (w.controls.length === 0) {
     ul.appendChild(el("li", "", "None of the three reports states a missing control. Check the quoted circumstances above."));
   }
-  w.controls.forEach(c => ul.appendChild(el("li", "", `${c.control}: ${c.meaning} (records ${c.records.join(", ")})`)));
+  w.controls.forEach(c => ul.appendChild(el("li", "", `${c.control} (missing in records ${c.records.join(", ")}). General guidance, not from the reports: ${c.meaning}`)));
   box.appendChild(ul);
   resultBox.appendChild(box);
 }

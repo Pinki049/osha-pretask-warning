@@ -168,7 +168,8 @@ def format_warning(w):
             lines.append(f'   "{q}"')
         if item["missing_control"]:
             meaning = MISSING_CONTROL[item["missing_control"]]
-            lines.append(f"   Control that was missing (inferred from the report): {item['missing_control']} - {meaning}")
+            lines.append(f"   Control that was missing (inferred from the report): {item['missing_control']}")
+            lines.append(f"   General guidance for this control (not from the report): {meaning}")
             evidence = item.get("control_evidence")
             if evidence and evidence not in item["quote"]:
                 lines.append(f'   Evidence in the report: "{evidence}"')
@@ -180,7 +181,7 @@ def format_warning(w):
     if w["controls"]:
         for c in w["controls"]:
             ids = ", ".join(str(r) for r in c["records"])
-            lines.append(f"- {c['control']}: {c['meaning']} (records {ids})")
+            lines.append(f"- {c['control']} (missing in records {ids}). General guidance, not from the reports: {c['meaning']}")
     else:
         lines.append("- None of the three reports states a missing control. Check the quoted circumstances above.")
     g = w["grounding"]
