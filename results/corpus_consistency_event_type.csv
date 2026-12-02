@@ -1,0 +1,9 @@
+event_type_label,records,agreement
+Card-vascular/resp. fail.,21,0.762
+Caught in or between,90,0.633
+Fall (from elevation),532,0.724
+Fall (same level),12,0.333
+Inhalation,12,0.917
+Shock,69,1.0
+Struck against,25,0.2
+Struck-by,233,0.429

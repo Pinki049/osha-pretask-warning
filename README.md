@@ -27,6 +27,9 @@ Tested with Python 3.14 on Windows.
 - Checks that every quote and citation really appears in the retrieved record (grounding check).
 - Refuses when nothing similar exists, and labels loosely related matches as "weak match".
 
+![A result for a ladder task](docs/demo_result.png)
+![A refused off-topic query](docs/demo_refusal.png)
+
 ## Data and assumptions
 
 - Source: Kaggle "OSHA Accident and Injury Data" (ruqaiyaship/osha-accident-and-injury-data-1517), file `OSHA HSE DATA_ALL ABSTRACTS 15-17_FINAL.csv`, 4,847 rows, July 2015 to August 2017.
@@ -65,6 +68,19 @@ and 96.0% (missing control) of records. Invalid outputs were counted as wrong.
 
 Cause agreement with the dataset's "Event type" on the 135 test records where that code maps to my scheme: my labels 0.822, LLM 0.704, keyword rules 0.748.
 My labels and the dataset code differ on 24 records (`results/human_vs_dataset_code_disagreements.csv`).
+
+On all 1,076 construction records, the LLM's cause agrees with the dataset's Event type on 65.1% of the 994 records where the code maps to my scheme
+(`python src/10_corpus_consistency.py`). Agreement is complete for electric shock (69 of 69) and high for inhalation (92%), weaker for falls from elevation (72% of 532)
+and caught in or between (63% of 90), and lowest for struck-by (43% of 233) and struck against (20% of 25). The dataset code is itself imperfect (my own labels agree with it 82% on the test set),
+but struck-by is clearly the weakest class, so the cause counts in Task 3 should be read with that in mind. Against Nature of Injury, electrocution agrees on 67 of 67 records,
+asphyxiation or drowning on 39% (41), fire burn on 46% (13) and heat exhaustion on 11% (9); the last two groups are very small.
+Tables: `results/corpus_consistency_*.csv` and `results/corpus_confusion_event_type.csv`.
+
+Where the disagreements go (`results/corpus_confusion_event_type.csv`): the model predicted `fall_same_level` 81 times, while the dataset codes only 12 records as same-level falls.
+Of the 532 falls from elevation, 64 (12%) were labelled same-level and 53 (10%) collapse. This is the "slipped / fell" mistake from the error review, now seen across the whole corpus.
+Of the 258 struck-by and struck-against records, 53 were labelled caught in or between and 49 collapse. Part of that is a difference in scheme, not an error, because my scheme has a separate collapse
+category and the dataset code does not, so a trench wall that buries a worker is "struck-by" or "caught in" there. I did not review these records by hand, so I cannot say how many are true errors.
+In Task 3, the same-level fall counts are therefore overstated and the fall-from-height counts understated.
 
 ### Error analysis
 

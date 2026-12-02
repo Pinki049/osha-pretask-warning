@@ -1,0 +1,8 @@
+dataset code,caught_in_between,collapse_cave_in,electrocution,fall_from_height,fall_same_level,fire_explosion,harmful_exposure,medical_event,other_unclear,struck_by
+caught_in_between,57,24,0,0,0,0,2,0,2,5
+electrocution,0,0,69,0,0,0,0,0,0,0
+fall_from_height,9,53,6,385,64,1,0,9,1,4
+fall_same_level,0,0,0,5,4,0,0,3,0,0
+harmful_exposure,0,1,0,0,0,0,11,0,0,0
+medical_event,0,0,0,1,0,0,1,16,3,0
+struck_by,53,49,9,7,13,2,13,2,5,105
