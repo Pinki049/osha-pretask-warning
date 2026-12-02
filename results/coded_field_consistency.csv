@@ -1,0 +1,4 @@
+source,n_compared,agreement_with_dataset_event_type
+human,135,0.822
+llm,135,0.704
+keyword_rules,135,0.748

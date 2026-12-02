@@ -1,0 +1,9 @@
+field,method,n,accuracy,macro_f1
+cause,keyword_rules,150,0.807,0.664
+cause,tfidf_logreg_5fold_cv,150,0.74,0.427
+activity,keyword_rules,150,0.6,0.603
+activity,tfidf_logreg_5fold_cv,150,0.333,0.265
+equipment,keyword_rules,150,0.633,0.599
+equipment,tfidf_logreg_5fold_cv,150,0.713,0.579
+missing_control,keyword_rules,150,0.433,0.537
+missing_control,tfidf_logreg_5fold_cv,150,0.513,0.325

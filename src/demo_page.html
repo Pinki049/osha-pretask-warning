@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-task warning from past accident reports</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#ffffff; --ink:#1c2430; --muted:#5b6675; --line:#d9dee6; --accent:#1f4e78; --warn:#b54708; --warnbg:#fff4e5; --bad:#b42318; --badbg:#fdecea; --ok:#067647; --okbg:#e8f6ee; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#12161c; --card:#1b212a; --ink:#e8edf3; --muted:#9aa6b6; --line:#2d3643; --accent:#7fb2e5; --warn:#f5b14c; --warnbg:#33260f; --bad:#ff8a80; --badbg:#3a1a18; --ok:#6fd3a0; --okbg:#143324; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--ink); line-height:1.45; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  p.sub { margin: 0 0 20px; color: var(--muted); }
+  .card { background: var(--card); border:1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+  textarea { width:100%; min-height: 84px; padding:10px; font: inherit; color: var(--ink); background: var(--bg); border:1px solid var(--line); border-radius:8px; resize: vertical; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:10px; }
+  button { font: inherit; padding: 8px 14px; border-radius: 8px; border:1px solid var(--accent); background: var(--accent); color:#fff; cursor:pointer; }
+  button.ghost { background: transparent; color: var(--accent); }
+  button:disabled { opacity:.6; cursor: default; }
+  select { font: inherit; padding:7px; border-radius:8px; border:1px solid var(--line); background: var(--card); color: var(--ink); }
+  .examples { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .banner { padding:10px 12px; border-radius:8px; margin-bottom:12px; }
+  .banner.weak { background: var(--warnbg); color: var(--warn); }
+  .banner.none { background: var(--badbg); color: var(--bad); }
+  .banner.ok { background: var(--okbg); color: var(--ok); }
+  .meta { color: var(--muted); font-size: .9rem; margin-bottom: 6px; }
+  blockquote { margin: 6px 0; padding: 6px 12px; border-left: 3px solid var(--accent); background: var(--bg); border-radius: 4px; }
+  .tag { display:inline-block; font-size:.8rem; padding:2px 8px; border-radius:20px; border:1px solid var(--line); margin-left:6px; }
+  .tag.fatal { color: var(--bad); border-color: var(--bad); }
+  ul { margin: 6px 0 0; padding-left: 20px; }
+  .small { font-size:.85rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pre-task warning</h1>
+  <p class="sub">Describe tomorrow's planned work in one sentence. The tool shows the three most similar past accidents from the OSHA construction reports, quoted with their record IDs. It runs on this machine with no outside service.</p>
+
+  <div class="card">
+    <textarea id="query" placeholder="Example: Shuttering for a bridge pier at 8 m height with a crane working nearby"></textarea>
+    <div class="row">
+      <button id="go">Get warning</button>
+      <label class="small">Search method
+        <select id="mode">
+          <option value="hybrid">Hybrid (keywords + meaning)</option>
+          <option value="dense">Meaning only</option>
+          <option value="bm25">Keywords only</option>
+        </select>
+      </label>
+      <span id="status" class="small"></span>
+    </div>
+    <div class="examples" id="examples"></div>
+  </div>
+
+  <div id="result"></div>
+  <p class="small">Controls shown as "missing" were inferred from each report by a language model and are not official findings. Reports cover US construction accidents investigated in 2015 to 2017, mostly severe ones, so they cannot show how risky an activity is.</p>
+</main>
+<script>
+const EXAMPLES = [
+  "Shuttering for a bridge pier at 8 m height with a crane working nearby",
+  "Digging a 2 m deep trench for a drainage pipe next to a road",
+  "Operating an excavator close to overhead power lines",
+  "Using a ladder to change light fixtures in a corridor",
+  "Booking flight tickets from Mumbai to Delhi"
+];
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const resultBox = document.getElementById("result");
+const statusBox = document.getElementById("status");
+
+EXAMPLES.forEach(text => {
+  const b = el("button", "ghost", text.length > 42 ? text.slice(0, 40) + "..." : text);
+  b.title = text;
+  b.onclick = () => { document.getElementById("query").value = text; run(); };
+  document.getElementById("examples").appendChild(b);
+});
+
+function render(w) {
+  resultBox.replaceChildren();
+  if (w.error) { const b = el("div", "banner none", w.error); resultBox.appendChild(b); return; }
+  if (w.status === "no_match") {
+    resultBox.appendChild(el("div", "banner none", w.message));
+    resultBox.appendChild(el("div", "small", `Best ${w.gate_kind} similarity ${w.gate_score} is below the threshold ${w.min_score}.`));
+    return;
+  }
+  if (w.confidence === "weak") {
+    resultBox.appendChild(el("div", "banner weak", `Weak match (similarity ${w.gate_score}). These accidents are only loosely related. Use them as general context, not as a specific warning.`));
+  }
+  const g = w.grounding;
+  resultBox.appendChild(el("div", "banner " + (g.all_passed ? "ok" : "none"),
+    `Grounding check: ${g.passed} of ${g.checked} quotes and citations verified against the source records.`));
+
+  w.items.forEach(item => {
+    const card = el("div", "card");
+    const head = el("div", "meta");
+    head.appendChild(document.createTextNode(`${item.rank}. Record ${item.record_id} | ${item.event_date}`));
+    head.appendChild(el("span", "tag " + (item.outcome === "Fatal" ? "fatal" : ""), item.outcome));
+    card.appendChild(head);
+    item.quote.forEach(q => card.appendChild(el("blockquote", "", q)));
+    if (item.missing_control) {
+      const p = el("p", "");
+      p.appendChild(el("strong", "", "Control that was missing (inferred): "));
+      p.appendChild(document.createTextNode(`${item.missing_control} - ${item.missing_control_meaning}`));
+      card.appendChild(p);
+      if (item.control_evidence && !item.quote.includes(item.control_evidence)) {
+        card.appendChild(el("blockquote", "", item.control_evidence));
+      } else if (!item.control_evidence) {
+        card.appendChild(el("div", "small", "No single sentence states this; the category was inferred from the report as a whole."));
+      }
+    } else {
+      card.appendChild(el("div", "small", "The report does not say which control was missing."));
+    }
+    resultBox.appendChild(card);
+  });
+
+  const box = el("div", "card");
+  box.appendChild(el("strong", "", "Controls to check before starting this task"));
+  const ul = el("ul");
+  if (w.controls.length === 0) {
+    ul.appendChild(el("li", "", "None of the three reports states a missing control. Check the quoted circumstances above."));
+  }
+  w.controls.forEach(c => ul.appendChild(el("li", "", `${c.control}: ${c.meaning} (records ${c.records.join(", ")})`)));
+  box.appendChild(ul);
+  resultBox.appendChild(box);
+}
+
+async function run() {
+  const query = document.getElementById("query").value.trim();
+  if (!query) { statusBox.textContent = "Type a planned task first."; return; }
+  const btn = document.getElementById("go");
+  btn.disabled = true; statusBox.textContent = "Searching...";
+  try {
+    const r = await fetch("/api/warn", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query, mode: document.getElementById("mode").value }) });
+    render(await r.json());
+    statusBox.textContent = "";
+  } catch (e) {
+    statusBox.textContent = "Could not reach the server.";
+  } finally { btn.disabled = false; }
+}
+document.getElementById("go").onclick = run;
+document.getElementById("query").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) run(); });
+</script>
+</body>
+</html>

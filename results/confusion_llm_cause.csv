@@ -1,0 +1,10 @@
+human,caught_in_between,collapse_cave_in,electrocution,fall_from_height,fall_same_level,fire_explosion,harmful_exposure,medical_event,other_unclear,struck_by
+caught_in_between,4,1,0,0,0,0,0,0,1,0
+collapse_cave_in,0,8,0,0,0,0,0,0,0,0
+electrocution,0,0,10,0,0,0,0,0,0,0
+fall_from_height,2,7,0,56,11,0,0,0,0,0
+fire_explosion,0,0,0,0,0,3,0,0,0,0
+harmful_exposure,0,0,0,0,0,0,2,0,2,0
+medical_event,0,1,0,0,0,0,0,7,0,0
+other_unclear,0,0,1,2,0,0,1,1,1,0
+struck_by,3,2,0,0,1,0,2,0,0,21

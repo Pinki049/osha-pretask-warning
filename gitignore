@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+~$*
+data/processed/dense_embeddings.npz
+.ipynb_checkpoints/

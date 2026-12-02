@@ -1,0 +1,11 @@
+cause,n,fatal,pct_fatal,ci95_low,ci95_high,share_of_all_reports
+fall_from_height,388,280,0.722,0.675,0.764,0.372
+collapse_cave_in,137,96,0.701,0.619,0.771,0.131
+caught_in_between,124,87,0.702,0.616,0.775,0.119
+struck_by,116,95,0.819,0.739,0.878,0.111
+electrocution,93,80,0.86,0.775,0.916,0.089
+fall_same_level,81,32,0.395,0.296,0.504,0.078
+medical_event,50,45,0.9,0.786,0.957,0.048
+harmful_exposure,37,14,0.378,0.241,0.539,0.036
+fire_explosion,10,6,0.6,0.313,0.832,0.01
+other_unclear,6,2,0.333,0.097,0.7,0.006

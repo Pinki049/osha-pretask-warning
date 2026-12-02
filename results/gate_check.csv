@@ -1,0 +1,41 @@
+query,expected,set,bm25_score,dense_score
+Shuttering for a bridge pier at 8 m height with a crane working nearby,answer,calibration,8.865,0.438
+Installing roof sheeting on a warehouse that has skylights,answer,calibration,12.011,0.457
+Digging a 2 m deep trench for a drainage pipe next to a road,answer,calibration,18.099,0.515
+Erecting scaffolding for exterior plastering of a five storey building,answer,calibration,12.423,0.451
+Cutting steel with a gas torch inside a closed tank,answer,calibration,15.135,0.505
+Reversing a dump truck on a site where workers are on foot,answer,calibration,13.421,0.59
+Operating an excavator close to overhead power lines,answer,calibration,12.696,0.515
+Using a ladder to change light fixtures in a corridor,answer,calibration,13.169,0.448
+Lifting precast slabs with a mobile crane in windy weather,answer,calibration,12.731,0.437
+Demolishing an old masonry wall by hand,answer,calibration,15.238,0.438
+Laying asphalt on a highway at night with live traffic,answer,calibration,12.549,0.355
+Welding rebar cages for bored piles,answer,calibration,10.088,0.405
+Painting the outside of a tall building from a swing stage,answer,calibration,20.486,0.419
+Placing concrete on a slab with a pump boom,answer,calibration,12.099,0.474
+Entering a sewer manhole to inspect a pipe,answer,calibration,14.7,0.556
+Using a nail gun to frame a wall on the second floor,answer,calibration,18.22,0.559
+Installing a roof in extreme heat,answer,calibration,8.006,0.473
+Fixing glass panels on a facade using a lifting machine,answer,calibration,9.564,0.46
+Removing formwork from a slab edge on the third floor,answer,calibration,14.078,0.478
+Moving materials with a skid steer on uneven ground,answer,calibration,16.562,0.437
+Preparing the monthly payroll for the office staff,refuse,calibration,6.616,0.252
+Recipe for chicken biryani for ten people,refuse,calibration,5.992,0.129
+Training a neural network for image classification,refuse,calibration,7.651,0.152
+Booking flight tickets from Mumbai to Delhi,refuse,calibration,6.912,0.064
+trench collapse,answer,test,13.602,0.692
+ladder,answer,test,3.837,0.546
+working on a roof in the rain,answer,test,8.528,0.527
+crane operator,answer,test,9.614,0.486
+pouring concrete,answer,test,11.356,0.472
+contact with power line,answer,test,11.896,0.556
+Excavating a trench next to a building foundation,answer,test,11.054,0.5
+scaffold,answer,test,4.524,0.5
+Cleaning the office kitchen refrigerator,refuse,test,8.783,0.265
+Running a marathon in hot weather,refuse,test,6.846,0.309
+Auditing warehouse inventory counts,refuse,test,6.438,0.188
+Writing a quarterly sales report for the company,refuse,test,4.928,0.153
+Teaching a Python programming class to students,refuse,test,6.438,0.133
+Taking a ferry across the river to the city,refuse,test,9.206,0.272
+Training new employees on the payroll software,refuse,test,7.651,0.314
+Driving a school bus on a highway route,refuse,test,11.075,0.312

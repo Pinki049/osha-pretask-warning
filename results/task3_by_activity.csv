@@ -1,0 +1,14 @@
+activity,n,fatal,pct_fatal,ci95_low,ci95_high,share_of_all_reports
+general_other,263,173,0.658,0.599,0.712,0.252
+lifting_rigging_handling,120,81,0.675,0.587,0.752,0.115
+roofing,111,81,0.73,0.64,0.804,0.107
+road_work_traffic,90,81,0.9,0.821,0.946,0.086
+utility_pipe_confined_space,88,63,0.716,0.614,0.8,0.084
+excavation_trenching,77,60,0.779,0.675,0.857,0.074
+interior_finishing,63,43,0.683,0.56,0.784,0.06
+framing_carpentry,47,32,0.681,0.538,0.796,0.045
+exterior_finishing,45,27,0.6,0.455,0.73,0.043
+concrete_masonry,40,25,0.625,0.47,0.758,0.038
+demolition_dismantling,40,29,0.725,0.572,0.839,0.038
+electrical_work,36,30,0.833,0.681,0.921,0.035
+steel_welding_cutting,22,12,0.545,0.347,0.731,0.021

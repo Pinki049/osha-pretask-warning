@@ -1,0 +1,79 @@
+### cause
+                   precision    recall  f1-score   support
+
+caught_in_between       0.44      0.67      0.53         6
+ collapse_cave_in       0.42      1.00      0.59         8
+    electrocution       0.91      1.00      0.95        10
+ fall_from_height       0.97      0.74      0.84        76
+  fall_same_level       0.00      0.00      0.00         0
+   fire_explosion       1.00      1.00      1.00         3
+ harmful_exposure       0.40      0.50      0.44         4
+    medical_event       0.88      0.88      0.88         8
+    other_unclear       0.25      0.17      0.20         6
+        struck_by       1.00      0.72      0.84        29
+
+         accuracy                           0.75       150
+        macro avg       0.63      0.67      0.63       150
+     weighted avg       0.87      0.75      0.79       150
+
+
+### activity
+                             precision    recall  f1-score   support
+
+           concrete_masonry       0.80      0.44      0.57         9
+     demolition_dismantling       0.67      1.00      0.80         4
+            electrical_work       1.00      0.80      0.89        10
+       excavation_trenching       0.88      1.00      0.93         7
+         exterior_finishing       0.75      0.50      0.60        12
+          framing_carpentry       0.62      0.38      0.48        13
+              general_other       0.62      0.61      0.61        38
+         interior_finishing       0.45      0.83      0.59         6
+   lifting_rigging_handling       0.43      0.75      0.55         8
+          road_work_traffic       0.47      1.00      0.64         7
+                    roofing       0.92      0.58      0.71        19
+      steel_welding_cutting       0.86      0.86      0.86         7
+utility_pipe_confined_space       0.55      1.00      0.71         6
+vehicle_equipment_operation       0.00      0.00      0.00         4
+
+                   accuracy                           0.65       150
+                  macro avg       0.64      0.70      0.64       150
+               weighted avg       0.69      0.65      0.64       150
+
+
+### equipment
+                           precision    recall  f1-score   support
+
+      crane_hoist_rigging       0.42      0.71      0.53         7
+   electrical_wiring_line       1.00      0.25      0.40         8
+                   ladder       0.92      0.79      0.85        14
+         none_unspecified       0.79      0.55      0.65        20
+pipe_tank_pressure_vessel       0.25      0.67      0.36         3
+          power_hand_tool       0.22      1.00      0.36         5
+   scaffold_lift_platform       0.94      0.68      0.79        25
+structure_surface_opening       0.87      0.73      0.80        45
+ vehicle_mobile_equipment       0.96      0.96      0.96        23
+
+                 accuracy                           0.72       150
+                macro avg       0.71      0.70      0.63       150
+             weighted avg       0.84      0.72      0.75       150
+
+
+### missing_control
+                               precision    recall  f1-score   support
+
+  atmosphere_hot_work_control       1.00      1.00      1.00         3
+  energy_isolation_electrical       0.90      1.00      0.95         9
+        excavation_protection       0.83      1.00      0.91         5
+              fall_protection       0.33      0.76      0.46        21
+         guarding_proper_tool       0.33      0.33      0.33         3
+      heat_medical_prevention       1.00      1.00      1.00         2
+        ladder_scaffold_setup       1.00      0.10      0.18        10
+      lifting_rigging_control       1.00      0.43      0.60         7
+             not_determinable       0.74      0.50      0.60        80
+      traffic_vehicle_control       0.43      1.00      0.60         6
+training_planning_supervision       0.00      0.00      0.00         4
+
+                     accuracy                           0.57       150
+                    macro avg       0.69      0.65      0.60       150
+                 weighted avg       0.69      0.57      0.57       150
+

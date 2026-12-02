@@ -1,0 +1,4 @@
+mode,queries,precision@3_strict(rel=2),precision@3_lenient(rel>=1),mean_relevance_0to2,MRR,top1_useful_share
+hybrid,20,0.4,1.0,1.4,1.0,1.0
+dense,20,0.4,0.983,1.383,0.975,0.95
+bm25,20,0.283,0.933,1.217,1.0,1.0

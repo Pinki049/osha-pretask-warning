@@ -1,0 +1,25 @@
+query_id,type,query,bm25_gate
+Q01,construction,Shuttering for a bridge pier at 8 m height with a crane working nearby,8.87
+Q02,construction,Installing roof sheeting on a warehouse that has skylights,12.01
+Q03,construction,Digging a 2 m deep trench for a drainage pipe next to a road,18.1
+Q04,construction,Erecting scaffolding for exterior plastering of a five storey building,12.42
+Q05,construction,Cutting steel with a gas torch inside a closed tank,15.14
+Q06,construction,Reversing a dump truck on a site where workers are on foot,13.42
+Q07,construction,Operating an excavator close to overhead power lines,12.7
+Q08,construction,Using a ladder to change light fixtures in a corridor,13.17
+Q09,construction,Lifting precast slabs with a mobile crane in windy weather,12.73
+Q10,construction,Demolishing an old masonry wall by hand,15.24
+Q11,construction,Laying asphalt on a highway at night with live traffic,12.55
+Q12,construction,Welding rebar cages for bored piles,10.09
+Q13,construction,Painting the outside of a tall building from a swing stage,20.49
+Q14,construction,Placing concrete on a slab with a pump boom,12.1
+Q15,construction,Entering a sewer manhole to inspect a pipe,14.7
+Q16,construction,Using a nail gun to frame a wall on the second floor,18.22
+Q17,construction,Installing a roof in extreme heat,8.01
+Q18,construction,Fixing glass panels on a facade using a lifting machine,9.56
+Q19,construction,Removing formwork from a slab edge on the third floor,14.08
+Q20,construction,Moving materials with a skid steer on uneven ground,16.56
+X01,off_topic,Preparing the monthly payroll for the office staff,6.62
+X02,off_topic,Recipe for chicken biryani for ten people,5.99
+X03,off_topic,Training a neural network for image classification,7.65
+X04,off_topic,Booking flight tickets from Mumbai to Delhi,6.91

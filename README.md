@@ -1,0 +1,156 @@
+# Pre-task warning from past construction accident reports
+
+Case 5 of the Rodic AI/ML case study. The project turns free-text OSHA accident narratives into structured fields,
+compares a language model with simple baselines, and uses the reports to warn a site team before risky work starts.
+
+## Quick start (3 commands)
+
+```
+git clone <REPO-URL> && cd osha-pretask-warning
+pip install -r requirements.txt
+python src/demo_server.py
+```
+
+Then open http://127.0.0.1:8000. Type one sentence of planned work, for example
+"Shuttering for a bridge pier at 8 m height with a crane working nearby".
+
+The first run downloads a small embedding model (about 90 MB) and builds a search index (about a minute). After that it runs
+on this machine with no outside service. The repository already contains the cleaned data
+(`data/processed/all_clean.csv`) and the language-model extractions (`results/llm_extractions.csv`), so no GPU is needed to run the demo.
+Tested with Python 3.14 on Windows.
+
+## What the demo does
+
+- Finds the 3 most similar past accidents (keyword search and meaning-based search combined) and quotes them with their record IDs.
+- Lists controls that were missing in those accidents. These come from the language model's extraction, are marked as inferred,
+  and each is shown with the sentence in the report that supports it when one exists.
+- Checks that every quote and citation really appears in the retrieved record (grounding check).
+- Refuses when nothing similar exists, and labels loosely related matches as "weak match".
+
+## Data and assumptions
+
+- Source: Kaggle "OSHA Accident and Injury Data" (ruqaiyaship/osha-accident-and-injury-data-1517), file `OSHA HSE DATA_ALL ABSTRACTS 15-17_FINAL.csv`, 4,847 rows, July 2015 to August 2017.
+- Cleaning: dropped 1 record that was too short, 2 duplicate IDs and 19 duplicate abstracts, leaving 4,825.
+- The file contains all industries. 1,076 records have construction fields filled and are the corpus used throughout.
+- **Test set:** the panel's 150 test IDs were not provided with the assignment. I drew a random sample of 150 from the 1,076 construction records (seed 42).
+  The sample can be replaced with an official list using `python src/01_prepare_data.py --ids-file <file>`.
+- The dataset's coded fields for the 150 test records were kept in a separate file and not opened until the system was built.
+- "Nonfatal" records are treated as serious injuries (mostly hospitalisations).
+
+## Method
+
+1. **Scheme and labels.** Four fields: cause (10 values), activity (14), equipment (9), missing control (11). I labelled all 150 test records by hand
+   using `docs/labelling_guide.md`. Labels are in `data/processed/MY_labels_150.xlsx`.
+2. **Baselines.** Keyword rules (`src/baseline_rules.py`, not tuned on my labels) and TF-IDF with logistic regression (5-fold cross-validation on the 150 labels).
+3. **Language model.** Qwen2.5-7B-Instruct (open weight), 4-bit, run on a free Colab T4 with greedy decoding (`notebooks/llm_extraction_colab.ipynb`).
+   Prompt is fixed ("v1") and contains two invented examples, none from the dataset. Runtime: about 30 to 35 minutes for 1,076 records.
+4. **Retrieval.** BM25 written from scratch, TF-IDF, and `all-MiniLM-L6-v2` embeddings, combined by reciprocal rank fusion.
+
+## Results
+
+### Extraction on my 150 hand-labelled records (accuracy with 95% bootstrap interval, macro-F1, Cohen's kappa vs my labels)
+
+| Field | Keyword rules | TF-IDF + logistic regression | LLM (Qwen2.5-7B) |
+|---|---|---|---|
+| cause | 0.807 [0.740-0.867], F1 0.664, k 0.727 | 0.740 [0.667-0.807], F1 0.427, k 0.593 | 0.747 [0.673-0.813], F1 0.627, k 0.666 |
+| activity | 0.600 [0.527-0.680], F1 0.603, k 0.561 | 0.333 [0.267-0.413], F1 0.265, k 0.260 | 0.653 [0.580-0.733], F1 0.638, k 0.611 |
+| equipment | 0.633 [0.560-0.713], F1 0.599, k 0.564 | 0.713 [0.640-0.780], F1 0.579, k 0.645 | 0.720 [0.647-0.793], F1 0.631, k 0.671 |
+| missing control | 0.433 [0.353-0.513], F1 0.537, k 0.343 | 0.513 [0.433-0.593], F1 0.325, k 0.327 | 0.573 [0.493-0.653], F1 0.602, k 0.431 |
+
+The language model did not clearly beat the simple methods. Intervals overlap for most comparisons. On cause, keyword rules scored higher.
+The clearest gain is activity against TF-IDF. LLM output was valid JSON with allowed values for 98.7% (cause), 96.7% (activity), 100% (equipment)
+and 96.0% (missing control) of records. Invalid outputs were counted as wrong.
+
+### Consistency with the dataset's own coded field
+
+Cause agreement with the dataset's "Event type" on the 135 test records where that code maps to my scheme: my labels 0.822, LLM 0.704, keyword rules 0.748.
+My labels and the dataset code differ on 24 records (`results/human_vs_dataset_code_disagreements.csv`).
+
+### Error analysis
+
+The LLM used `fall_same_level` 12 times where I had no such label, and `collapse_cave_in` 11 times against my other labels.
+I reviewed all 23 by hand and gave each a verdict (`results/error_review.xlsx`).
+
+- **Same-level falls (12):** all 12 were LLM errors. In 11 the report describes a fall from a ladder, a roof edge, a floor opening or another height.
+  In the twelfth a wire reel fell from a crane and struck the worker. The model followed surface words ("slipped", "fell") and ignored the situation described.
+- **Collapse (11):** 6 were LLM errors (a trackhoe overturning, a lift basket that fell off a forklift, a worker stepping onto a window cutout,
+  a vault grate that gave way, a beam that fell onto a crane cab, a wall panel that fell onto workers). 4 were debatable (a table form, a swing stage,
+  a mezzanine section or a ladder jack scaffold gave way and the worker fell with it, so the first-event rule in my guide points either way).
+  1 was my own labelling mistake: a water-tank roof collapse that I had labelled as a medical event.
+- I left my labels unchanged after seeing the model output, because changing them afterwards would favour the model.
+  I reviewed my own labels, which tends to favour them, so the small number of "my label wrong" verdicts should be read with that bias in mind.
+
+Full list of disagreements: `results/llm_errors.csv`. The labelling guide has a weak spot: it does not say what to do when a fall from a machine is followed by being run over.
+
+### What the data can and cannot say (Task 3)
+
+Of 1,042 construction records with valid LLM labels, 70.7% were fatal. Pairs clearly above that: road work with struck-by (52 of 58 fatal),
+utility, pipe or confined space with electrocution (22 of 24), electrical work with electrocution (20 of 23), road work with caught in or between (18 of 18).
+Roofing with falls from height is average (94 reports, 71% fatal).
+Tables and heatmap: `results/task3_*.csv`, `results/task3_heatmap.png`.
+
+These reports cannot show how risky an activity is:
+(1) there is no exposure data, so counts reflect how much work is done, not how dangerous it is;
+(2) only severe events are reported and investigated, and most records here are fatal, so "percent fatal" is a share among reported cases;
+(3) reporting and investigation depend on rules and enforcement;
+(4) the activity and cause fields come from free text with about 65 to 75% accuracy, and many reports do not state the activity;
+(5) the data covers only two years.
+
+### Pre-task warning (Task 4)
+
+20 test queries (`data/queries.csv`, first draft by an AI assistant, edited by me) were run through three search methods.
+For every query I judged each retrieved record 0, 1 or 2 without knowing which method returned it.
+
+| Method | Mean relevance (0-2) | Strict precision@3 (rel = 2) | Lenient precision@3 (rel >= 1) | Top result useful |
+|---|---|---|---|---|
+| Hybrid | 1.40 | 0.40 | 1.00 | 100% |
+| Dense (meaning only) | 1.38 | 0.40 | 0.98 | 95% |
+| Keywords only (BM25) | 1.22 | 0.28 | 0.93 | 100% |
+
+Hybrid and dense are effectively tied on 20 queries with one judge. Both beat keyword-only on strict precision.
+Only about one in three results is both the same work and the same hazard, because exact matches often do not exist in 1,076 reports.
+
+**Refusal rule.** A keyword-based rule failed on 16 new queries (11 of 16 correct). A meaning-based rule chosen on my first 24 queries (threshold 0.303)
+got 13 of 16 on the new queries, with all misses being off-topic queries answered. The final threshold is 0.335, chosen after seeing those results, so it has no
+clean held-out test. The gap between the lowest valid query (0.355) and the highest off-topic query (0.314) is narrow. Between 0.335 and 0.40 the tool labels the result a weak match.
+See `results/gate_check.csv`.
+
+### Agreement check on my labels
+
+TODO: second-pass agreement on 50 records. No second human annotator was available. Agreement is reported as (a) my own re-labelling of 50 records on the same day, after a break of about TODO hours
+(self-consistency, probably optimistic because I remember earlier choices) and (b) an AI model (Claude) labelling the same 50 blind to my labels. The AI helped write the labelling guide, so it is not independent of the scheme. These are weaker than agreement between two people.
+
+## Design question (Task 5)
+
+See `docs/task5_design.md`.
+
+## Limitations
+
+- One annotator and 150 test records. Confidence intervals are about 7 points wide.
+- The prompt was frozen after one run. Changing it after seeing test errors would be tuning on the test set.
+- Controls shown as missing are inferred by a language model from short narratives, and some are wrong or missing.
+- The refusal threshold was set on a small number of queries.
+- Records are US construction accidents from 2015 to 2017 and mostly severe cases.
+
+## AI tools used
+
+- Claude (Anthropic) as a coding and writing assistant for the data preparation, baseline, evaluation, retrieval and demo code, and for drafts of the labelling guide,
+  test queries and this README. I ran the code, checked the outputs, and made all labels and relevance judgments myself.
+- Qwen2.5-7B-Instruct (extraction) and `sentence-transformers/all-MiniLM-L6-v2` (embeddings), both open-weight.
+
+## Repository map
+
+```
+src/01_prepare_data.py        clean data, draw the 150-record test set
+src/02_make_label_sheets.py   Excel sheets for labelling
+src/03_baseline.py            keyword and TF-IDF baselines
+src/04_evaluate.py            LLM vs baselines, errors, consistency with coded fields
+src/05_task3_analysis.py      activity-cause pairs by severity
+src/06_make_judging_sheet.py  src/07_score_retrieval.py   src/08_gate_check.py   retrieval evaluation
+src/warning_tool.py           retrieval, grounded warning, refusal
+src/demo_server.py            local demo (page in src/demo_page.html)
+notebooks/llm_extraction_colab.ipynb   LLM extraction on Colab
+docs/labelling_guide.md       label scheme and rules
+data/queries.csv              test queries
+results/                      tables, errors, figures
+```

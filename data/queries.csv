@@ -1,0 +1,25 @@
+query_id,query,type
+Q01,Shuttering for a bridge pier at 8 m height with a crane working nearby,construction
+Q02,Installing roof sheeting on a warehouse that has skylights,construction
+Q03,Digging a 2 m deep trench for a drainage pipe next to a road,construction
+Q04,Erecting scaffolding for exterior plastering of a five storey building,construction
+Q05,Cutting steel with a gas torch inside a closed tank,construction
+Q06,Reversing a dump truck on a site where workers are on foot,construction
+Q07,Operating an excavator close to overhead power lines,construction
+Q08,Using a ladder to change light fixtures in a corridor,construction
+Q09,Lifting precast slabs with a mobile crane in windy weather,construction
+Q10,Demolishing an old masonry wall by hand,construction
+Q11,Laying asphalt on a highway at night with live traffic,construction
+Q12,Welding rebar cages for bored piles,construction
+Q13,Painting the outside of a tall building from a swing stage,construction
+Q14,Placing concrete on a slab with a pump boom,construction
+Q15,Entering a sewer manhole to inspect a pipe,construction
+Q16,Using a nail gun to frame a wall on the second floor,construction
+Q17,Installing a roof in extreme heat,construction
+Q18,Fixing glass panels on a facade using a lifting machine,construction
+Q19,Removing formwork from a slab edge on the third floor,construction
+Q20,Moving materials with a skid steer on uneven ground,construction
+X01,Preparing the monthly payroll for the office staff,off_topic
+X02,Recipe for chicken biryani for ten people,off_topic
+X03,Training a neural network for image classification,off_topic
+X04,Booking flight tickets from Mumbai to Delhi,off_topic

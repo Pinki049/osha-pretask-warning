@@ -1,0 +1,17 @@
+query,expected,set
+trench collapse,answer,test
+ladder,answer,test
+working on a roof in the rain,answer,test
+crane operator,answer,test
+pouring concrete,answer,test
+contact with power line,answer,test
+Excavating a trench next to a building foundation,answer,test
+scaffold,answer,test
+Cleaning the office kitchen refrigerator,refuse,test
+Running a marathon in hot weather,refuse,test
+Auditing warehouse inventory counts,refuse,test
+Writing a quarterly sales report for the company,refuse,test
+Teaching a Python programming class to students,refuse,test
+Taking a ferry across the river to the city,refuse,test
+Training new employees on the payroll software,refuse,test
+Driving a school bus on a highway route,refuse,test

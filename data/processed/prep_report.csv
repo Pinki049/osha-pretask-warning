@@ -1,0 +1,10 @@
+,value
+rows_in_file,4847
+dropped_too_short,1
+dropped_duplicate_id,2
+dropped_duplicate_abstract,19
+rows_clean,4825
+construction_coded_rows,1076
+test_source,"random sample, n=150, seed=42, pool=construction (1076 records) - no official list received"
+test_rows,150
+test_construction_coded,150

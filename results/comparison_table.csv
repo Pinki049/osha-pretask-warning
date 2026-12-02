@@ -1,0 +1,13 @@
+field,method,n,accuracy,acc_ci95_low,acc_ci95_high,macro_f1,kappa_vs_human
+cause,keyword_rules,150,0.807,0.74,0.867,0.664,0.727
+cause,tfidf_logreg_cv,150,0.74,0.667,0.807,0.427,0.593
+cause,llm_qwen2.5_7b,150,0.747,0.673,0.813,0.627,0.666
+activity,keyword_rules,150,0.6,0.527,0.68,0.603,0.561
+activity,tfidf_logreg_cv,150,0.333,0.267,0.413,0.265,0.26
+activity,llm_qwen2.5_7b,150,0.653,0.58,0.733,0.638,0.611
+equipment,keyword_rules,150,0.633,0.56,0.713,0.599,0.564
+equipment,tfidf_logreg_cv,150,0.713,0.64,0.78,0.579,0.645
+equipment,llm_qwen2.5_7b,150,0.72,0.647,0.793,0.631,0.671
+missing_control,keyword_rules,150,0.433,0.353,0.513,0.537,0.343
+missing_control,tfidf_logreg_cv,150,0.513,0.433,0.593,0.325,0.327
+missing_control,llm_qwen2.5_7b,150,0.573,0.493,0.653,0.602,0.431

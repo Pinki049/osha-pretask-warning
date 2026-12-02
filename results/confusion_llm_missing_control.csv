@@ -1,0 +1,12 @@
+human,atmosphere_hot_work_control,energy_isolation_electrical,excavation_protection,fall_protection,guarding_proper_tool,heat_medical_prevention,ladder_scaffold_setup,lifting_rigging_control,not_determinable,traffic_vehicle_control,training_planning_supervision
+atmosphere_hot_work_control,3,0,0,0,0,0,0,0,0,0,0
+energy_isolation_electrical,0,9,0,0,0,0,0,0,0,0,0
+excavation_protection,0,0,5,0,0,0,0,0,0,0,0
+fall_protection,0,0,0,16,0,0,0,0,3,0,2
+guarding_proper_tool,0,0,0,0,1,0,0,0,1,0,1
+heat_medical_prevention,0,0,0,0,0,2,0,0,0,0,0
+ladder_scaffold_setup,0,0,0,5,0,0,1,0,4,0,0
+lifting_rigging_control,0,0,0,0,0,0,0,3,3,0,1
+not_determinable,0,1,1,27,2,0,0,0,40,8,1
+traffic_vehicle_control,0,0,0,0,0,0,0,0,0,6,0
+training_planning_supervision,0,0,0,1,0,0,0,0,3,0,0
