@@ -117,8 +117,19 @@ See `results/gate_check.csv`.
 
 ### Agreement check on my labels
 
-TODO: second-pass agreement on 50 records. No second human annotator was available. Agreement is reported as (a) my own re-labelling of 50 records on the same day, after a break of about TODO hours
-(self-consistency, probably optimistic because I remember earlier choices) and (b) an AI model (Claude) labelling the same 50 blind to my labels. The AI helped write the labelling guide, so it is not independent of the scheme. These are weaker than agreement between two people.
+No second human annotator was available, so I measured agreement three ways on the same 50 reports: my first pass, my own second pass done more than a day later
+without looking at the first, and an AI annotator (Claude) that labelled the reports blind to my labels. The AI helped write the labelling guide, so it is not independent of the scheme,
+and it had seen about ten of these reports (but never my labels) during the error review. These checks are weaker than agreement between two independent people.
+
+| Comparison | Cause | Activity | Equipment | Missing control |
+|---|---|---|---|---|
+| My first pass vs my second pass | 92% (kappa 0.87) | 72% (0.67) | 92% (0.90) | 68% (0.50) |
+| My first pass vs AI annotator | 96% (0.94) | 80% (0.77) | 94% (0.93) | 88% (0.76) |
+| My second pass vs AI annotator | 96% (0.94) | 74% (0.70) | 94% (0.93) | 70% (0.55) |
+
+Cause and equipment are labelled consistently. Activity and missing control are the weak fields. Missing control mostly takes the value `not_determinable`, which pulls kappa down even when raw agreement is fair,
+and my own two passes agree on it less than either agrees with the AI, which suggests the rule "stated or clearly implied" is applied unevenly. The list of differences is in `results/agreement_disagreements.csv`.
+Because the cause labels are reproducible (kappa 0.87 to 0.94), the language model's 74.7% on cause mostly reflects model errors and not label noise.
 
 ## Design question (Task 5)
 

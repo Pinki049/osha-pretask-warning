@@ -1,0 +1,13 @@
+comparison,field,n,percent_agreement,cohen_kappa
+first pass vs AI annotator,cause,50,0.96,0.935
+first pass vs AI annotator,activity,50,0.8,0.769
+first pass vs AI annotator,equipment,50,0.94,0.928
+first pass vs AI annotator,missing_control,50,0.88,0.761
+first pass vs my second pass,cause,50,0.92,0.871
+first pass vs my second pass,activity,50,0.72,0.673
+first pass vs my second pass,equipment,50,0.92,0.903
+first pass vs my second pass,missing_control,50,0.68,0.501
+my second pass vs AI annotator,cause,50,0.96,0.935
+my second pass vs AI annotator,activity,50,0.74,0.702
+my second pass vs AI annotator,equipment,50,0.94,0.928
+my second pass vs AI annotator,missing_control,50,0.7,0.548
