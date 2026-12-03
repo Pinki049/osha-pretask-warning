@@ -1,5 +1,6 @@
 import argparse
 import json
+import re
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -10,6 +11,11 @@ from warning_tool import build_warning, load_resources
 
 PAGE = Path(__file__).with_name("demo_page.html")
 MAX_QUERY_CHARS = 500
+DEVANAGARI = re.compile(r"[\u0900-\u097F]")
+UNSUPPORTED_SCRIPT = (
+    "This demo searches the English OSHA reports with an English-only model, so it cannot read Hindi or Marathi text. "
+    "Please describe the task in English. A separate Hindi and Marathi search test is described in the README (Task 5)."
+)
 LOCK = threading.Lock()
 STATE = {}
 
@@ -20,6 +26,8 @@ def make_response(payload):
         return {"error": "Please type a planned task."}
     if len(query) > MAX_QUERY_CHARS:
         return {"error": f"Please keep the description under {MAX_QUERY_CHARS} characters."}
+    if DEVANAGARI.search(query):
+        return {"error": UNSUPPORTED_SCRIPT}
     retriever = STATE["retriever"]
     mode = payload.get("mode", "hybrid")
     if mode not in retriever.available_modes():

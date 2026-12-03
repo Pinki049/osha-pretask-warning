@@ -26,6 +26,7 @@ Tested with Python 3.14 on Windows.
   and each is shown with the sentence in the report that supports it when one exists.
 - Checks that every quote and citation really appears in the retrieved record (grounding check).
 - Refuses when nothing similar exists, and labels loosely related matches as "weak match".
+- **English input only.** The demo uses an English-only embedding model, so text in Hindi or Marathi script gets a clear message instead of a search, and Roman-script Hindi is not understood reliably. Hindi and Marathi search was tested as a separate experiment for Task 5 (see below) and is not part of the demo.
 - Builds a two-minute toolbox talk from the result: the three accidents to read aloud, the controls to check, and three questions for the crew. The questions and control descriptions are general guidance and are labelled that way (`src/toolbox_talk.py`).
 
 ![A result for a ladder task](docs/demo_result.png)
@@ -183,7 +184,7 @@ and have not been reviewed by a professional translator). For each, I searched 1
 - One annotator and 150 test records. Confidence intervals are about 7 points wide.
 - The prompt was frozen after one run. Changing it after seeing test errors would be tuning on the test set.
 - Controls shown as missing are inferred by a language model from short narratives, and some are wrong or missing. The short description under each control is general guidance from my glossary, not text from the reports, and the tool labels it that way.
-- The refusal threshold was set on a small number of queries.
+- The refusal threshold was set on a small number of queries, and only for the English embedding model. A multilingual demo would need its own threshold, measured on Hindi and Marathi queries.
 - Records are US construction accidents from 2015 to 2017 and mostly severe cases.
 
 ## AI tools used
