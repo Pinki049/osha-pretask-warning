@@ -1,0 +1,17 @@
+method,query_language,queries,top1,top3,mrr
+keywords_BM25,en,12,1.0,1.0,1.0
+keywords_BM25,hi,12,0.0,0.0,0.001
+keywords_BM25,mr,12,0.0,0.0,0.001
+keywords_BM25,hinglish,12,0.583,0.667,0.672
+english_only_MiniLM,en,12,1.0,1.0,1.0
+english_only_MiniLM,hi,12,0.0,0.0,0.01
+english_only_MiniLM,mr,12,0.0,0.0,0.004
+english_only_MiniLM,hinglish,12,0.583,0.667,0.615
+multilingual_MiniLM,en,12,1.0,1.0,1.0
+hybrid_BM25+multilingual,en,12,1.0,1.0,1.0
+multilingual_MiniLM,hi,12,0.833,0.917,0.878
+hybrid_BM25+multilingual,hi,12,0.833,0.917,0.878
+multilingual_MiniLM,mr,12,0.75,0.917,0.84
+hybrid_BM25+multilingual,mr,12,0.75,0.917,0.84
+multilingual_MiniLM,hinglish,12,0.25,0.417,0.347
+hybrid_BM25+multilingual,hinglish,12,0.333,0.5,0.474

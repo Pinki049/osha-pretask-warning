@@ -26,6 +26,7 @@ Tested with Python 3.14 on Windows.
   and each is shown with the sentence in the report that supports it when one exists.
 - Checks that every quote and citation really appears in the retrieved record (grounding check).
 - Refuses when nothing similar exists, and labels loosely related matches as "weak match".
+- Builds a two-minute toolbox talk from the result: the three accidents to read aloud, the controls to check, and three questions for the crew. The questions and control descriptions are general guidance and are labelled that way (`src/toolbox_talk.py`).
 
 ![A result for a ladder task](docs/demo_result.png)
 ![A refused off-topic query](docs/demo_refusal.png)
@@ -147,9 +148,35 @@ Cause and equipment are labelled consistently. Activity and missing control are 
 and my own two passes agree on it less than either agrees with the AI, which suggests the rule "stated or clearly implied" is applied unevenly. The list of differences is in `results/agreement_disagreements.csv`.
 Because the cause labels are reproducible (kappa 0.87 to 0.94), the language model's 74.7% on cause mostly reflects model errors and not label noise.
 
+### Running on a normal computer (extra)
+
+Measured with `python src/11_benchmark.py` on a Windows 11 laptop with 8 CPU cores and no GPU used for search (Python 3.14):
+the full warning (search, quotes, grounding check) takes a median of 22 ms with keyword search, 36 ms with meaning-based search and 39 ms with the hybrid (95th percentile 45 ms or less).
+The process uses about 570 MB of memory with 1,076 reports indexed, and the saved embeddings take 1.7 MB. Loading the data and building the index takes about 20 seconds.
+The language model is not used when a warning is requested: it ran once, offline, on a free Colab T4 GPU (about 30 to 35 minutes for 1,076 reports, roughly 2 seconds each, 4-bit so it fits in 16 GB).
+Results are in `results/benchmark_*.csv`.
+
 ## Design question (Task 5)
 
 See `docs/task5_design.md`.
+
+### Testing the design: Hindi, Marathi and Roman-script Hindi (extra)
+
+I wrote 12 near-miss sentences in English, Hindi, Marathi and Roman-script Hindi (`data/near_miss_test.csv`; the Hindi, Marathi and Roman-script versions were drafted by an AI assistant
+and have not been reviewed by a professional translator). For each, I searched 1,088 texts (the 1,076 OSHA reports plus the 12 English sentences) and checked whether the English version of the same sentence came first
+(`python src/12_multilingual_test.py`, results in `results/multilingual_*.csv`).
+
+| Search method | Hindi | Marathi | Roman-script Hindi |
+|---|---|---|---|
+| Keywords (BM25) | 0% | 0% | 58% |
+| English-only embeddings | 0% | 0% | 58% |
+| Multilingual embeddings | 83% (92% in top 3) | 75% (92% in top 3) | 25% (42% in top 3) |
+| Keywords plus multilingual | 83% | 75% | 33% (50% in top 3) |
+
+- A multilingual model is necessary: English-only and keyword search cannot read Devanagari at all.
+- Roman-script Hindi is the weak spot. Mixed sentences keep English technical words ("scaffold", "guardrail"), so plain keywords do best there. Combining the two helped a little but did not beat keywords alone.
+- Cross-language consistency is modest: a Hindi or Marathi query returned on average only 0.5 to 0.75 of the same three OSHA reports as its English version (overlap 17% and 25%).
+- Only 12 scenarios with one translation each, so these numbers are indicative. The real system would need an evaluation set of real near-miss records, as described above.
 
 ## Limitations
 
@@ -176,6 +203,9 @@ src/05_task3_analysis.py      activity-cause pairs by severity
 src/06_make_judging_sheet.py  src/07_score_retrieval.py   src/08_gate_check.py   retrieval evaluation
 src/09_agreement.py           agreement between first pass, second pass and AI annotator
 src/10_corpus_consistency.py  LLM cause vs the dataset's coded fields on all construction records
+src/11_benchmark.py           speed and memory of the warning tool on a normal computer
+src/12_multilingual_test.py   Hindi, Marathi and Roman-script Hindi search test (data/near_miss_test.csv)
+src/toolbox_talk.py           two-minute toolbox talk from a warning
 src/warning_tool.py           retrieval, grounded warning, refusal
 src/demo_server.py            local demo (page in src/demo_page.html)
 notebooks/llm_extraction_colab.ipynb   LLM extraction on Colab

@@ -4,4 +4,5 @@ __pycache__/
 ~$*
 data/processed/dense_embeddings.npz
 .ipynb_checkpoints/
+data/processed/emb_*.npz
 venv/

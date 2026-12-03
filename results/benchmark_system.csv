@@ -1,0 +1,12 @@
+,value
+reports_indexed,1076
+load_data_seconds,0.1
+build_index_seconds,21.5
+dense_search_available,True
+process_memory_mb_after_loading,558.0
+process_memory_mb_after_queries,568.0
+dense_embeddings_file_mb,1.66
+python,3.14.3
+machine,Windows-11-10.0.26300-SP0
+cpu_count,8
+gpu_used_for_search,False

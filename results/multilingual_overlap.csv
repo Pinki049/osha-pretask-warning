@@ -1,0 +1,9 @@
+method,query_language,mean_top3_overlap_with_english_query
+english_only_MiniLM,en,1.0
+english_only_MiniLM,hi,0.0
+english_only_MiniLM,mr,0.0
+english_only_MiniLM,hinglish,0.139
+multilingual_MiniLM,en,1.0
+multilingual_MiniLM,hi,0.167
+multilingual_MiniLM,mr,0.25
+multilingual_MiniLM,hinglish,0.194

@@ -125,6 +125,24 @@ function render(w) {
   w.controls.forEach(c => ul.appendChild(el("li", "", `${c.control} (missing in records ${c.records.join(", ")}). General guidance, not from the reports: ${c.meaning}`)));
   box.appendChild(ul);
   resultBox.appendChild(box);
+
+  if (w.toolbox_talk) {
+    const talk = el("div", "card");
+    const head = el("div", "row");
+    head.appendChild(el("strong", "", "Toolbox talk (about 2 minutes)"));
+    const copy = el("button", "ghost", "Copy text");
+    copy.onclick = async () => {
+      try { await navigator.clipboard.writeText(w.toolbox_talk); copy.textContent = "Copied"; }
+      catch (e) { copy.textContent = "Select the text and copy it"; }
+    };
+    head.appendChild(copy);
+    talk.appendChild(head);
+    const body = el("div", "", w.toolbox_talk);
+    body.style.whiteSpace = "pre-wrap";
+    body.style.marginTop = "10px";
+    talk.appendChild(body);
+    resultBox.appendChild(talk);
+  }
 }
 
 async function run() {

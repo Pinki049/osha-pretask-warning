@@ -1,0 +1,4 @@
+mode,queries,median_seconds,p95_seconds,max_seconds
+bm25,20,0.022,0.027,0.112
+dense,20,0.036,0.04,0.042
+hybrid,20,0.039,0.045,0.047

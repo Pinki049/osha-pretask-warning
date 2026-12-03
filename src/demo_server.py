@@ -5,6 +5,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from schema import MISSING_CONTROL
+from toolbox_talk import make_talk
 from warning_tool import build_warning, load_resources
 
 PAGE = Path(__file__).with_name("demo_page.html")
@@ -28,6 +29,8 @@ def make_response(payload):
     for item in w.get("items", []):
         if item["missing_control"]:
             item["missing_control_meaning"] = MISSING_CONTROL[item["missing_control"]]
+    if w.get("status") == "ok":
+        w["toolbox_talk"] = make_talk(w)
     return w
 
 
